@@ -28,8 +28,10 @@ jobs:
         env:
           COMMAND: ${{ inputs.command }}
           FID: ${{ inputs.fid }}
+          BRANCH: ${{ inputs.branch }}
         run: |
           printf '%s' "$COMMAND" | grep -Eq '^(add (capability|app) [a-z0-9][a-z0-9-]*|derive|doctor)$' || { echo "that command is not allowed"; exit 1; }
+          printf '%s' "$BRANCH" | grep -Eq '^studio/[a-z0-9]+$' || { echo "only studio/ branches"; exit 1; }
           printf '%s' "$FID" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "bad version"; exit 1; }
       - name: Install fid
         env:
