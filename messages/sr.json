@@ -1,0 +1,58 @@
+{
+  "press": {
+    "angle": {
+      "customer": "Korisnici",
+      "failure": "Pouke",
+      "market": "Tržište",
+      "milestone": "Prekretnica",
+      "origin": "Početak",
+      "people": "Ljudi",
+      "technical": "Tehnika"
+    },
+    "assets": "Logotipi",
+    "boilerplate": "O nama",
+    "contact": "Kontakt za medije",
+    "download": "Preuzmi",
+    "facts": "Činjenice",
+    "guidelines": "Koristite logotipe onakve kakvi jesu: bez menjanja boja, razvlačenja i sečenja.",
+    "long": "Dugo",
+    "medium": "Srednje",
+    "short": "Kratko",
+    "stories": "Priče",
+    "title": "Za medije"
+  },
+  "site": {
+    "backHome": "Nazad na početnu",
+    "latest": "Najnovije",
+    "legal": "Pravno",
+    "notFound": "Ova stranica ne postoji.",
+    "press": "Za medije",
+    "readMore": "Pročitaj više"
+  },
+  "meta": {
+    "title": "starter-site",
+    "description": "starter-site, napravljeno uz Fiducial."
+  },
+  "locale": {
+    "name": "Srpski",
+    "region": "RS",
+    "tag": "sr-Latn-RS",
+    "switch": "Promeni jezik"
+  },
+  "footer": {
+    "madeWith": "Napravljeno koristeći"
+  },
+  "nav": {
+    "home": "Početna",
+    "settings": "Podešavanja",
+    "menu": "Meni",
+    "closeMenu": "Zatvori meni"
+  },
+  "action": {
+    "save": "Sačuvaj izmene",
+    "cancel": "Otkaži"
+  },
+  "cart": {
+    "summary": "{count} stavki, ukupno {total}"
+  }
+}

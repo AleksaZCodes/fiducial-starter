@@ -1,0 +1,10 @@
+{
+  "name": "Example",
+  "short_name": "Example",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "theme_color": "#0EA5E9",
+  "background_color": "#0B1120",
+  "display": "standalone"
+}

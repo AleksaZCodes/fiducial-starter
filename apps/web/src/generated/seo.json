@@ -1,0 +1,176 @@
+{
+  "origin": "https://example.com",
+  "defaultLocale": "sr",
+  "routes": [
+    {
+      "path": "/",
+      "locale": "sr",
+      "key": "page/",
+      "kind": "home",
+      "title": "starter-site",
+      "description": "starter-site, napravljeno uz Fiducial.",
+      "alternates": {
+        "sr": "/",
+        "en": "/en"
+      }
+    },
+    {
+      "path": "/blog/hello",
+      "locale": "sr",
+      "key": "posts/hello",
+      "kind": "article",
+      "title": "Hello",
+      "description": "Replace this entry. It exists so the pipeline has something to derive.",
+      "date": "2026-01-01",
+      "alternates": {
+        "sr": "/blog/hello",
+        "en": "/en/blog/hello"
+      }
+    },
+    {
+      "path": "/en",
+      "locale": "en",
+      "key": "page/",
+      "kind": "home",
+      "title": "starter-site",
+      "description": "starter-site, built with Fiducial.",
+      "alternates": {
+        "sr": "/",
+        "en": "/en"
+      }
+    },
+    {
+      "path": "/en/blog/hello",
+      "locale": "en",
+      "key": "posts/hello",
+      "kind": "article",
+      "title": "Hello",
+      "description": "Replace this entry. It exists so the pipeline has something to derive.",
+      "date": "2026-01-01",
+      "alternates": {
+        "sr": "/blog/hello",
+        "en": "/en/blog/hello"
+      }
+    },
+    {
+      "path": "/en/legal/accessibility",
+      "locale": "en",
+      "key": "legal/accessibility",
+      "kind": "page",
+      "title": "Accessibility Statement",
+      "description": "starter-site, built with Fiducial.",
+      "alternates": {
+        "en": "/en/legal/accessibility",
+        "sr": "/legal/accessibility"
+      }
+    },
+    {
+      "path": "/en/legal/cookies",
+      "locale": "en",
+      "key": "legal/cookies",
+      "kind": "page",
+      "title": "Cookie Policy",
+      "description": "starter-site, built with Fiducial.",
+      "alternates": {
+        "en": "/en/legal/cookies",
+        "sr": "/legal/cookies"
+      }
+    },
+    {
+      "path": "/en/legal/imprint",
+      "locale": "en",
+      "key": "legal/imprint",
+      "kind": "page",
+      "title": "Imprint",
+      "description": "starter-site, built with Fiducial.",
+      "alternates": {
+        "en": "/en/legal/imprint",
+        "sr": "/legal/imprint"
+      }
+    },
+    {
+      "path": "/en/legal/privacy",
+      "locale": "en",
+      "key": "legal/privacy",
+      "kind": "page",
+      "title": "Privacy Policy",
+      "description": "starter-site, built with Fiducial.",
+      "alternates": {
+        "en": "/en/legal/privacy",
+        "sr": "/legal/privacy"
+      }
+    },
+    {
+      "path": "/en/legal/terms",
+      "locale": "en",
+      "key": "legal/terms",
+      "kind": "page",
+      "title": "Terms of Service",
+      "description": "starter-site, built with Fiducial.",
+      "alternates": {
+        "en": "/en/legal/terms",
+        "sr": "/legal/terms"
+      }
+    },
+    {
+      "path": "/legal/accessibility",
+      "locale": "sr",
+      "key": "legal/accessibility",
+      "kind": "page",
+      "title": "Izjava o pristupačnosti",
+      "description": "starter-site, napravljeno uz Fiducial.",
+      "alternates": {
+        "en": "/en/legal/accessibility",
+        "sr": "/legal/accessibility"
+      }
+    },
+    {
+      "path": "/legal/cookies",
+      "locale": "sr",
+      "key": "legal/cookies",
+      "kind": "page",
+      "title": "Politika kolačića",
+      "description": "starter-site, napravljeno uz Fiducial.",
+      "alternates": {
+        "en": "/en/legal/cookies",
+        "sr": "/legal/cookies"
+      }
+    },
+    {
+      "path": "/legal/imprint",
+      "locale": "sr",
+      "key": "legal/imprint",
+      "kind": "page",
+      "title": "Impresum",
+      "description": "starter-site, napravljeno uz Fiducial.",
+      "alternates": {
+        "en": "/en/legal/imprint",
+        "sr": "/legal/imprint"
+      }
+    },
+    {
+      "path": "/legal/privacy",
+      "locale": "sr",
+      "key": "legal/privacy",
+      "kind": "page",
+      "title": "Politika privatnosti",
+      "description": "starter-site, napravljeno uz Fiducial.",
+      "alternates": {
+        "en": "/en/legal/privacy",
+        "sr": "/legal/privacy"
+      }
+    },
+    {
+      "path": "/legal/terms",
+      "locale": "sr",
+      "key": "legal/terms",
+      "kind": "page",
+      "title": "Uslovi korišćenja",
+      "description": "starter-site, napravljeno uz Fiducial.",
+      "alternates": {
+        "en": "/en/legal/terms",
+        "sr": "/legal/terms"
+      }
+    }
+  ]
+}

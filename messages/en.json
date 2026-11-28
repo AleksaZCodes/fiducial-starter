@@ -1,0 +1,58 @@
+{
+  "press": {
+    "angle": {
+      "customer": "Customer",
+      "failure": "Lessons",
+      "market": "Market",
+      "milestone": "Milestone",
+      "origin": "Origin",
+      "people": "People",
+      "technical": "Technical"
+    },
+    "assets": "Logos",
+    "boilerplate": "About us",
+    "contact": "Press contact",
+    "download": "Download",
+    "facts": "Fast facts",
+    "guidelines": "Use the logos as they are: do not recolor, stretch or crop them.",
+    "long": "Long",
+    "medium": "Medium",
+    "short": "Short",
+    "stories": "Stories",
+    "title": "Press"
+  },
+  "site": {
+    "backHome": "Back to the home page",
+    "latest": "Latest",
+    "legal": "Legal",
+    "notFound": "This page does not exist.",
+    "press": "Press",
+    "readMore": "Read more"
+  },
+  "meta": {
+    "title": "starter-site",
+    "description": "starter-site, built with Fiducial."
+  },
+  "locale": {
+    "name": "English",
+    "region": "GB",
+    "tag": "en-GB",
+    "switch": "Change language"
+  },
+  "footer": {
+    "madeWith": "Made with"
+  },
+  "nav": {
+    "home": "Home",
+    "settings": "Settings",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
+  },
+  "action": {
+    "save": "Save changes",
+    "cancel": "Cancel"
+  },
+  "cart": {
+    "summary": "{count} items, {total} total"
+  }
+}
