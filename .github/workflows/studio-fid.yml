@@ -1,0 +1,56 @@
+name: Studio fid
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: The fid command to run (validated)
+        required: true
+      branch:
+        description: The branch to commit the result to
+        required: true
+      fid:
+        description: The fid version to install
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: studio-fid-${{ inputs.branch }}
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Validate
+        env:
+          COMMAND: ${{ inputs.command }}
+          FID: ${{ inputs.fid }}
+        run: |
+          printf '%s' "$COMMAND" | grep -Eq '^(add (capability|app) [a-z0-9][a-z0-9-]*|derive|doctor)$' || { echo "that command is not allowed"; exit 1; }
+          printf '%s' "$FID" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "bad version"; exit 1; }
+      - name: Install fid
+        env:
+          FID: ${{ inputs.fid }}
+        run: curl -fsSL "https://raw.githubusercontent.com/AleksaZCodes/fiducial/v${FID}/scripts/install-fid.sh" | sh -s -- "$FID"
+      - name: Run fid
+        env:
+          COMMAND: ${{ inputs.command }}
+        run: |
+          set -o pipefail
+          export PATH="$HOME/.local/bin:$PATH"
+          fid $COMMAND 2>&1 | tee "$RUNNER_TEMP/fid.out"
+      - name: Commit the result
+        env:
+          COMMAND: ${{ inputs.command }}
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          git config user.name "studio"
+          git config user.email "studio@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          { echo "studio: fid $COMMAND"; echo; head -c 6000 "$RUNNER_TEMP/fid.out"; } > "$RUNNER_TEMP/msg"
+          git commit -F "$RUNNER_TEMP/msg"
+          git push origin "HEAD:$BRANCH"
