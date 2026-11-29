@@ -30,21 +30,47 @@ jobs:
           FID: ${{ inputs.fid }}
           BRANCH: ${{ inputs.branch }}
         run: |
-          printf '%s' "$COMMAND" | grep -Eq '^(add (capability|app) [a-z0-9][a-z0-9-]*|derive|doctor)$' || { echo "that command is not allowed"; exit 1; }
-          printf '%s' "$BRANCH" | grep -Eq '^studio/[a-z0-9]+$' || { echo "only studio/ branches"; exit 1; }
+          printf '%s' "$COMMAND" | grep -Eq '^(add (capability|app) [a-z0-9][a-z0-9-]*|derive|derive --check|doctor|dash --json|capability list --all)$' || { echo "that command is not allowed"; exit 1; }
           printf '%s' "$FID" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "bad version"; exit 1; }
+          if printf '%s' "$COMMAND" | grep -Eq '^(derive --check|doctor|dash --json|capability list --all)$'; then
+            printf '%s' "$BRANCH" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._/-]{0,100}$' && ! printf '%s' "$BRANCH" | grep -q '\.\.' || { echo "bad branch"; exit 1; }
+            echo "READ_ONLY=true" >> "$GITHUB_ENV"
+          else
+            printf '%s' "$BRANCH" | grep -Eq '^studio/[a-z0-9]+$' || { echo "only studio/ branches"; exit 1; }
+          fi
       - name: Install fid
         env:
           FID: ${{ inputs.fid }}
         run: curl -fsSL "https://raw.githubusercontent.com/AleksaZCodes/fiducial/v${FID}/scripts/install-fid.sh" | sh -s -- "$FID"
       - name: Run fid
+        if: env.READ_ONLY != 'true'
         env:
           COMMAND: ${{ inputs.command }}
         run: |
           set -o pipefail
           export PATH="$HOME/.local/bin:$PATH"
           fid $COMMAND 2>&1 | tee "$RUNNER_TEMP/fid.out"
+      - name: Read with fid
+        if: env.READ_ONLY == 'true'
+        env:
+          COMMAND: ${{ inputs.command }}
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          mkdir -p "$RUNNER_TEMP/out"
+          set +e
+          fid $COMMAND > "$RUNNER_TEMP/stdout" 2> "$RUNNER_TEMP/stderr"
+          code=$?
+          set -e
+          jq -n --argjson code "$code" --rawfile stdout "$RUNNER_TEMP/stdout" --rawfile stderr "$RUNNER_TEMP/stderr" '{code: $code, stdout: $stdout, stderr: $stderr}' > "$RUNNER_TEMP/out/fid.json"
+      - uses: actions/upload-artifact@v4
+        if: env.READ_ONLY == 'true'
+        with:
+          name: fid-output
+          path: ${{ runner.temp }}/out/fid.json
+          compression-level: 0
+          retention-days: 1
       - name: Commit the result
+        if: env.READ_ONLY != 'true'
         env:
           COMMAND: ${{ inputs.command }}
           BRANCH: ${{ inputs.branch }}
